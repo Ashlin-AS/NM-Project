@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart | Premium Tech Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo" onclick="showPage('home')">🛒 QuickCart</div>
+    <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('products-page')">Shop</a></li>
+        <li><a href="#" onclick="showPage('cart-page')">Cart (<span id="cart-count">0</span>)</a></li>
+        <li><a href="#" onclick="showPage('orders-page')">My Orders</a></li>
+        <li><a href="#" onclick="showPage('help-page')">Queries</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>The Future of Tech is Here</h1>
+            <p>Exclusive 10% Off with code: <span class="promo-badge">SAVE10</span></p>
+            <button class="hero-btn" onclick="showPage('products-page')">Explore Catalog</button>
+        </div>
+    </section>
+
+    <section id="products-page" class="page">
+        <div class="section-header">
+            <h2>Our Collection</h2>
+            <div class="search-area">
+                <input type="text" id="productSearch" placeholder="Search gadgets..." onkeyup="searchProducts()">
+            </div>
+            <div class="filters">
+                <button class="filter-btn" onclick="filterProducts('All')">All</button>
+                <button class="filter-btn" onclick="filterProducts('Electronics')">Electronics</button>
+                <button class="filter-btn" onclick="filterProducts('Audio')">Audio</button>
+                <button class="filter-btn" onclick="filterProducts('Peripherals')">Peripherals</button>
+            </div>
+        </div>
+        <div id="productList" class="grid-container"></div>
+    </section>
+
+    <section id="cart-page" class="page">
+        <h2>Your Shopping Bag</h2>
+        <div id="cartList" class="cart-container"></div>
+        <div id="cart-summary" class="cart-summary" style="display: none;">
+            <div class="promo-section">
+                <input type="text" id="promo-input" placeholder="Promo Code">
+                <button onclick="applyDiscount()">Apply</button>
+            </div>
+            <div class="price-details">
+                <p>Subtotal: <span id="subtotal-price">₹0</span></p>
+                <p id="discount-row" style="color: #10b981; display: none;">Discount (10%): -<span id="discount-val">₹0</span></p>
+                <hr>
+                <h3>Total: <span id="total-price">₹0</span></h3>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Place Order</button>
+        </div>
+    </section>
+
+    <section id="orders-page" class="page">
+        <h2>Order History</h2>
+        <div id="orderList"></div>
+    </section>
+
+    <section id="help-page" class="page">
+        <div class="chat-container">
+            <h2>Support Center</h2>
+            <div id="chat-box" class="chat-box">
+                <div class="msg bot">Hi! How can I help you today? (Try asking about "returns" or "shipping")</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="query-input" placeholder="Type your question...">
+                <button onclick="askQuery()">Send</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
